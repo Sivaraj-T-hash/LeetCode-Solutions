@@ -1,39 +1,26 @@
-
 class Solution {
     public String frequencySort(String s) {
-
-        HashMap<Character, Integer> map = new HashMap<>();
-
-        // Step 1: Count frequency
-        for(int i = 0; i < s.length(); i++){
-            char ch = s.charAt(i);
-            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        HashMap<Character,Integer> map=new HashMap<>();
+        char s1[]=s.toCharArray();
+        for(char ch:s1){
+            map.put(ch,map.getOrDefault(ch,0)+1);
         }
-
-        StringBuilder ans = new StringBuilder();
-
-        // Step 2: Find maximum and print
+        StringBuilder ans=new StringBuilder();
         while(!map.isEmpty()){
-
-            int max = 0;
-            char maxChar = ' ';
-
-            for(char ch : map.keySet()){
-                if(map.get(ch) > max){
-                    max = map.get(ch);
-                    maxChar = ch;
-                }
+        int max=0;
+        char maxchar=' ';
+        for(char ch:map.keySet()){
+            int t=map.get(ch);
+            if(t>max){
+                max=t;
+                maxchar=ch;
             }
-
-            // Append character according to frequency
-            for(int i = 0; i < max; i++){
-                ans.append(maxChar);
-            }
-
-            // Remove processed character
-            map.remove(maxChar);
         }
-
+        for(int i=0;i<max;i++){
+            ans.append(maxchar);
+        }
+        map.remove(maxchar);
+        }
         return ans.toString();
     }
 }
