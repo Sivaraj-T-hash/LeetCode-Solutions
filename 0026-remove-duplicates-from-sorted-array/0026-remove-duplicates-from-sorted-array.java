@@ -1,14 +1,16 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
-        Set<Integer> a=new LinkedHashSet<>();
-        for(int i=0;i<nums.length;i++){
-            a.add(nums[i]);
+        int l=0,r=1;
+        while(r<nums.length){
+            if(nums[l]==nums[r]){
+                r++;
+            }
+            else{
+                nums[l+1]=nums[r];
+                l++;
+                r++;
+            }
         }
-        int index=0;
-        for(int t:a){
-            nums[index]=t;
-            index++;
-        }
-        return index;
+        return l+1;
     }
 }
